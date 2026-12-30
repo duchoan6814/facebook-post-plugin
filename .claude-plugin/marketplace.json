@@ -1,0 +1,11 @@
+{
+  "name": "hoan-plugins",
+  "owner": { "name": "Hoan Truong" },
+  "plugins": [
+    {
+      "name": "dang-bai-facebook",
+      "source": "./",
+      "description": "Từ ảnh sản phẩm tới bài đăng Facebook Page: watermark, nội dung, duyệt, đăng hoặc hẹn giờ."
+    }
+  ]
+}

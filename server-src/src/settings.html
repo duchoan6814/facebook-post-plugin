@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cài đặt đăng bài Facebook</title>
+<style>
+@font-face{font-family:BVP;src:url(font.ttf);font-weight:600}
+:root{color-scheme:light dark;--bg:#f5f6f4;--card:#fff;--ink:#1c211e;--soft:#5b655f;--line:#d3d9d4;--acc:#17624a;--on:#fff;--bad:#a8321f;--tint:#e4efe9}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2320;--ink:#ecf0ed;--soft:#a3afa8;--line:#39423d;--acc:#7fcfae;--on:#0f1512;--bad:#f0917f;--tint:#22332b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 72px}
+h1,h2{font-family:BVP,system-ui,sans-serif;font-weight:600;line-height:1.25;margin:0}
+h1{font-size:30px}h2{font-size:20px}
+.lead{color:var(--soft);margin:8px 0 28px;max-width:60ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:20px}
+section>p{color:var(--soft);margin:6px 0 18px;max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+label,legend{display:block;font-weight:600;font-size:15px;margin-bottom:5px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+.f{margin-bottom:16px}
+input[type=text],input[type=password],textarea,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 11px}
+textarea{min-height:120px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:600;border-radius:7px;padding:10px 18px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:var(--on)}
+button.quiet{background:transparent;color:var(--acc)}
+button:disabled{opacity:.55;cursor:default}
+.choice{display:flex;gap:20px}.choice label,.pages label{font-weight:400;display:flex;gap:8px;align-items:center;margin:0}
+.pages{display:grid;gap:10px;margin:18px 0}
+#shot{width:100%;aspect-ratio:4/3;border-radius:7px;border:1px solid var(--line);display:block;background:var(--bg)}
+.list{list-style:none;margin:16px 0 18px;padding:0;border-top:1px solid var(--line)}
+.list li{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list strong{flex:1 1 200px;overflow-wrap:anywhere}.list span{color:var(--soft);font-size:15px}.list .warn{color:var(--bad)}
+.list button{padding:5px 12px}
+details>summary{cursor:pointer;font-weight:600;color:var(--acc);margin-bottom:16px}
+.who{background:var(--tint);border-radius:8px;padding:14px 16px;margin:18px 0 22px}
+.tick{display:flex;gap:9px;align-items:center;font-weight:400;margin-bottom:16px}
+.msg{margin:12px 0 0;min-height:1.55em}.msg.bad{color:var(--bad)}
+.hint{color:var(--soft);font-size:14px;margin:5px 0 0}
+[hidden]{display:none!important}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}main{padding-top:24px}section{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Cài đặt đăng bài Facebook</h1>
+<p class="lead">Trang này chạy trên máy của bạn. Thông tin kết nối chỉ được gửi tới Facebook, Claude không nhìn thấy.</p>
+
+<section>
+  <h2>Facebook Page</h2>
+  <p id="none">Chưa có Page nào. Bạn vẫn đặt trước được watermark ở phần dưới.</p>
+  <ul class="list" id="list" hidden></ul>
+  <details id="adder">
+    <summary>Thêm Page hoặc kết nối lại</summary>
+    <p class="hint" style="margin-bottom:16px">Cần một app trên Meta for Developers. Claude hướng dẫn được từng bước: gõ “hướng dẫn kết nối Page”. Một lần lấy danh sách có thể thêm nhiều Page.</p>
+    <form id="connect" autocomplete="off">
+      <div class="f"><label for="appId">App ID</label><input type="text" id="appId" inputmode="numeric" required></div>
+      <div class="f"><label for="appSecret">App Secret</label><input type="password" id="appSecret" autocomplete="off" required><p class="hint">Chỉ dùng một lần để đổi token, không lưu lại.</p></div>
+      <div class="f"><label for="userToken">User access token</label><input type="password" id="userToken" autocomplete="off" required><p class="hint">Lấy từ Graph API Explorer.</p></div>
+      <button class="quiet" id="find">Lấy danh sách Page</button>
+    </form>
+    <div id="choose" hidden><fieldset class="pages" id="pages"><legend>Chọn các Page cần dùng</legend></fieldset><button id="use">Kết nối các Page đã chọn</button></div>
+  </details>
+  <p class="msg" id="connectMsg" role="status"></p>
+</section>
+
+<section>
+  <h2>Watermark và nội dung</h2>
+  <div class="who" id="who" hidden><label for="page">Đang chỉnh cho Page</label><select id="page"></select></div>
+  <p id="intro">Mỗi Page có watermark, giọng văn và thông tin cuối bài riêng.</p>
+  <div class="two">
+    <div>
+      <fieldset class="f"><legend>Loại watermark</legend>
+        <div class="choice"><label><input type="radio" name="mode" value="text"> Chữ</label><label><input type="radio" name="mode" value="logo"> Logo</label></div>
+      </fieldset>
+      <div class="f" id="fText"><label for="text">Chữ trên ảnh</label><input type="text" id="text" maxlength="80" placeholder="Tên shop, số điện thoại"></div>
+      <div class="f" id="fLogo"><label for="logo">File logo</label><input type="file" id="logo" accept="image/png,image/jpeg"><p class="hint">Nên dùng PNG nền trong suốt.</p></div>
+      <div class="f"><label for="position">Vị trí</label><select id="position"><option value="bottom-right">Góc dưới bên phải</option><option value="bottom-left">Góc dưới bên trái</option><option value="top-right">Góc trên bên phải</option><option value="top-left">Góc trên bên trái</option><option value="center">Giữa ảnh</option></select></div>
+      <div class="f"><label for="width">Bề ngang: <span id="widthV"></span>% ảnh</label><input type="range" id="width" min="8" max="70"></div>
+      <div class="f"><label for="opacity">Độ đậm: <span id="opacityV"></span>%</label><input type="range" id="opacity" min="20" max="100"></div>
+    </div>
+    <div><img id="shot" alt="Ảnh mẫu có watermark trên các dải sáng tối"><p class="hint" id="shotNote">Ảnh mẫu trên nền sáng và nền tối.</p></div>
+  </div>
+  <div class="f"><label for="voice">Giọng văn</label><textarea id="voice" maxlength="5000" placeholder="Ví dụ: xưng “shop”, gọi khách là “anh chị”. Câu ngắn, nói thẳng công dụng. Tối đa 2 emoji mỗi bài."></textarea></div>
+  <div class="f"><label for="footer">Thông tin cuối mỗi bài</label><textarea id="footer" maxlength="2000" placeholder="Địa chỉ, số điện thoại, hashtag"></textarea></div>
+  <div class="f"><label for="folder">Thư mục ảnh</label><input type="text" id="folder" maxlength="500"><p class="hint">Dùng chung cho mọi Page. Bỏ ảnh chụp vào thư mục con “1 Anh moi”. Ảnh đã đóng dấu nằm ở “2 Da dong dau”.</p></div>
+  <label class="tick" id="everyRow" hidden><input type="checkbox" id="every"> Áp dụng watermark, giọng văn và thông tin cuối bài này cho mọi Page</label>
+  <button id="save">Lưu cài đặt</button>
+  <p class="msg" id="saveMsg" role="status"></p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function api(route,body,raw){
+  const r=await fetch(route,body===undefined?{}:{method:"POST",body:raw?body:JSON.stringify(body)}).catch(()=>null);
+  if(!r)throw Error("Trang đã đóng kết nối. Nhờ Claude mở lại trang cài đặt.");
+  const j=await r.json().catch(()=>({error:"Trang đã hết hạn. Nhờ Claude mở lại trang cài đặt."}));
+  if(!r.ok)throw Error(j.error);return j}
+function say(el,text,bad){el.textContent=text;el.classList.toggle("bad",!!bad)}
+async function busy(btn,el,text,fn){btn.disabled=true;say(el,text);try{await fn()}catch(e){say(el,e.message,true)}finally{btn.disabled=false}}
+let state,key="default",dirty=false;
+const cur=()=>key==="default"?state.defaults:state.pages.find(p=>p.id===key);
+const mode=()=>document.querySelector("[name=mode]:checked").value;
+const mark=()=>({mode:mode(),text:$("text").value,position:$("position").value,opacity:$("opacity").value/100,widthPercent:+$("width").value});
+const ready=p=>p.watermark.mode==="logo"?p.hasLogo:!!p.watermark.text.trim();
+let turn=0,wait;
+function refresh(){
+  $("fText").hidden=mode()!=="text";$("fLogo").hidden=mode()!=="logo";
+  $("widthV").textContent=$("width").value;$("opacityV").textContent=$("opacity").value;
+  const n=++turn;clearTimeout(wait);wait=setTimeout(async()=>{
+    const m=mark(),blank=t=>{$("shot").removeAttribute("src");$("shotNote").textContent=t};
+    if(m.mode==="text"&&!m.text.trim())return blank("Nhập chữ để xem thử.");
+    if(m.mode==="logo"&&!cur().hasLogo)return blank("Tải logo lên để xem thử.");
+    try{const r=await api("preview/"+key,m);if(n===turn){$("shot").src="data:image/jpeg;base64,"+r.image;$("shotNote").textContent="Ảnh mẫu trên nền sáng và nền tối."}}
+    catch(e){if(n===turn)$("shotNote").textContent=e.message}},180)}
+function fill(){
+  const p=cur(),w=p.watermark;
+  document.querySelector(`[name=mode][value=${w.mode}]`).checked=true;
+  $("text").value=w.text;$("position").value=w.position;$("opacity").value=Math.round(w.opacity*100);$("width").value=w.widthPercent;
+  $("voice").value=p.voice;$("footer").value=p.footer;$("logo").value="";$("every").checked=false;dirty=false;refresh()}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function drawPages(){
+  const has=state.pages.length>0,many=state.pages.length>1;
+  $("none").hidden=has;$("list").hidden=!has;$("who").hidden=!has;$("everyRow").hidden=!many;
+  if(!has)$("adder").open=true;
+  $("list").replaceChildren(...state.pages.map(p=>{
+    const li=document.createElement("li"),b=el("button","Gỡ","quiet"),ok=p.connected&&ready(p);
+    b.setAttribute("aria-label","Gỡ "+p.name);
+    b.onclick=()=>{if(b.dataset.sure)return busy(b,$("connectMsg"),"Đang gỡ…",async()=>{await api("remove/"+p.id,{});await load();say($("connectMsg"),"Đã gỡ "+p.name+". Bài đã hẹn trước đó vẫn nằm trên Facebook.")});
+      b.dataset.sure=1;b.textContent="Bấm lần nữa để gỡ";setTimeout(()=>{delete b.dataset.sure;b.textContent="Gỡ"},4000)};
+    li.append(el("strong",p.name),el("span",!p.connected?"Cần kết nối lại":!ready(p)?"Chưa có watermark":"Sẵn sàng",ok?"":"warn"),b);return li}));
+  $("page").replaceChildren(...state.pages.map(p=>{const o=el("option",p.name);o.value=p.id;return o}));
+  if(has)$("page").value=key}
+async function load(want){
+  state=await api("state");$("folder").value=state.folder;
+  key=[want,key].find(k=>state.pages.some(p=>p.id===k))||(state.pages[0]?state.pages[0].id:"default");
+  drawPages();fill()}
+load().catch(e=>say($("saveMsg"),e.message,true));
+for(const x of document.querySelectorAll("[name=mode],#text,#position,#opacity,#width"))x.addEventListener("input",()=>{dirty=true;refresh()});
+for(const x of [$("voice"),$("footer")])x.addEventListener("input",()=>{dirty=true});
+$("page").onchange=()=>{
+  if(dirty){const next=$("page").value;$("page").value=key;return say($("saveMsg"),"Có thay đổi chưa lưu cho "+cur().name+". Lưu trước rồi hãy chuyển sang "+state.pages.find(p=>p.id===next).name+".",true)}
+  key=$("page").value;say($("saveMsg"),"");fill()};
+$("logo").onchange=async()=>{const f=$("logo").files[0];if(!f)return;$("shotNote").textContent="Đang tải logo…";try{await api("logo/"+key,f,true);cur().hasLogo=true;dirty=true;refresh()}catch(e){$("shotNote").textContent=e.message}};
+$("save").onclick=()=>busy($("save"),$("saveMsg"),"Đang lưu…",async()=>{
+  const every=$("every").checked,name=key==="default"?"":" cho "+(every?"mọi Page":cur().name);
+  await api("content/"+key,{watermark:mark(),voice:$("voice").value,footer:$("footer").value,folder:$("folder").value.trim(),everyPage:every});
+  await load();say($("saveMsg"),"Đã lưu cài đặt"+name+".")});
+$("connect").onsubmit=e=>{e.preventDefault();busy($("find"),$("connectMsg"),"Đang hỏi Facebook…",async()=>{
+  $("choose").hidden=true;
+  const list=await api("find",{appId:$("appId").value.trim(),appSecret:$("appSecret").value.trim(),userToken:$("userToken").value.trim()});
+  if(!list.length)throw Error("Facebook không trả về Page nào. Kiểm tra đã chọn Page khi cấp quyền; nếu Page thuộc Business, thêm quyền business_management.");
+  const box=$("pages");box.querySelectorAll("label").forEach(x=>x.remove());
+  list.forEach(p=>{const l=document.createElement("label"),r=document.createElement("input");r.type="checkbox";r.name="pg";r.value=p.id;r.disabled=!p.canPost;r.checked=p.canPost&&(p.added||list.length===1);l.append(r,p.name+(p.canPost?(p.added?" (đã thêm, sẽ kết nối lại)":""):" (bạn chưa có quyền đăng bài)"));box.append(l)});
+  $("choose").hidden=false;say($("connectMsg"),"")})};
+$("use").onclick=()=>busy($("use"),$("connectMsg"),"Đang kết nối…",async()=>{
+  const ids=[...document.querySelectorAll("[name=pg]:checked")].map(c=>c.value);if(!ids.length)throw Error("Chọn ít nhất một Page.");
+  if(dirty)throw Error("Phần watermark bên dưới có thay đổi chưa lưu. Lưu trước rồi kết nối.");
+  const r=await api("add",{ids});$("connect").reset();$("choose").hidden=true;$("adder").open=false;await load(ids[0]);
+  say($("connectMsg"),"Đã kết nối "+r.names.join(", ")+". "+(r.vault==="file"?"Máy này không dùng được kho mật khẩu của hệ điều hành, nên token được lưu trong file riêng chỉ tài khoản máy này đọc được.":"Token được giữ trong kho bảo mật của máy."))});
+</script>
+</body>
+</html>
