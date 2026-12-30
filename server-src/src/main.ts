@@ -12,7 +12,7 @@ import { readToken } from "./secret.ts";
 import { openSettings } from "./settings-server.ts";
 import { getDraft, getFolders, getSettings, getStamps, listDrafts, logoPath, pickPage, POSITIONS, saveDraft, STATUS_VI, UserError, type Draft, type Profile } from "./store.ts";
 
-const server = new McpServer({ name: "dang-bai-facebook", version: "0.2.0" });
+const server = new McpServer({ name: "dang-bai-facebook", version: "0.2.1" });
 
 const ok = (data: unknown, images: string[] = []): CallToolResult => ({
   content: [

@@ -74,7 +74,9 @@ test("trang cài đặt chặn truy cập lạ", async () => {
   assert.equal((await fetch(o + "/")).status, 404);
   assert.equal((await fetch(o + "/sai/state")).status, 404);
   assert.equal((await post("content", "{}", { origin: "https://xau.example" })).status, 404);
-  assert.equal((await fetch(settingsUrl)).status, 200);
+  const page = await fetch(settingsUrl);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /href="https:\/\/developers\.facebook\.com\/tools\/explorer\/" target="_blank" rel="noopener noreferrer"/);
 });
 
 test("lưu watermark, logo và kết nối Page", async () => {
