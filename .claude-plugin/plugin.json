@@ -1,7 +1,7 @@
 {
   "name": "dang-bai-facebook",
   "displayName": "Đăng bài Facebook",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Từ ảnh sản phẩm tới bài đăng Facebook Page: đóng watermark, viết nội dung, duyệt rồi đăng hoặc hẹn giờ. Dùng được nhiều Page.",
   "author": { "name": "Hoan Truong" },
   "keywords": ["facebook", "marketing", "watermark"]

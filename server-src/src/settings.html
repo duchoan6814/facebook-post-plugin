@@ -39,6 +39,8 @@ details>summary{cursor:pointer;font-weight:600;color:var(--acc);margin-bottom:16
 .tick{display:flex;gap:9px;align-items:center;font-weight:400;margin-bottom:16px}
 .msg{margin:12px 0 0;min-height:1.55em}.msg.bad{color:var(--bad)}
 .hint{color:var(--soft);font-size:14px;margin:5px 0 0}
+a{color:var(--acc)}
+.how{background:var(--tint);border-radius:8px;padding:12px 16px;margin:0 0 10px;font-size:15px}.how ol{margin:8px 0 0;padding-left:20px}.how li{margin:4px 0}.how code{overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}main{padding-top:24px}section{padding:18px}}
 </style>
@@ -56,9 +58,19 @@ details>summary{cursor:pointer;font-weight:600;color:var(--acc);margin-bottom:16
     <summary>Thêm Page hoặc kết nối lại</summary>
     <p class="hint" style="margin-bottom:16px">Cần một app trên Meta for Developers. Claude hướng dẫn được từng bước: gõ “hướng dẫn kết nối Page”. Một lần lấy danh sách có thể thêm nhiều Page.</p>
     <form id="connect" autocomplete="off">
-      <div class="f"><label for="appId">App ID</label><input type="text" id="appId" inputmode="numeric" required></div>
+      <div class="f"><label for="appId">App ID</label><input type="text" id="appId" inputmode="numeric" required><p class="hint"><a href="https://developers.facebook.com/apps" target="_blank" rel="noopener noreferrer">Mở danh sách app của bạn ↗</a>, chọn app rồi vào App settings › Basic để lấy App ID và App Secret.</p></div>
       <div class="f"><label for="appSecret">App Secret</label><input type="password" id="appSecret" autocomplete="off" required><p class="hint">Chỉ dùng một lần để đổi token, không lưu lại.</p></div>
-      <div class="f"><label for="userToken">User access token</label><input type="password" id="userToken" autocomplete="off" required><p class="hint">Lấy từ Graph API Explorer.</p></div>
+      <div class="f"><label for="userToken">User access token</label>
+        <div class="how" id="tokenHelp"><a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener noreferrer"><strong>Mở trang lấy token (Graph API Explorer) ↗</strong></a>
+          <ol>
+            <li>Đăng nhập bằng tài khoản Facebook đang quản lý Page.</li>
+            <li>Ở ô Meta App, chọn đúng app có App ID ở trên.</li>
+            <li>Ở ô User or Page, chọn User Token.</li>
+            <li>Ở mục Permissions, thêm ba quyền: <code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>.</li>
+            <li>Bấm Generate Access Token, chọn các Page cần dùng rồi đồng ý.</li>
+            <li>Copy dòng chữ ở ô Access Token và dán vào ô dưới đây ngay, vì token này chỉ dùng được trong thời gian ngắn.</li>
+          </ol></div>
+        <input type="password" id="userToken" autocomplete="off" aria-describedby="tokenHelp" required></div>
       <button class="quiet" id="find">Lấy danh sách Page</button>
     </form>
     <div id="choose" hidden><fieldset class="pages" id="pages"><legend>Chọn các Page cần dùng</legend></fieldset><button id="use">Kết nối các Page đã chọn</button></div>

@@ -14,7 +14,7 @@ Giao diện của Meta hay đổi tên mục. Nếu họ không thấy mục nà
 2. Trong use case đó, thêm các quyền: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`.
 3. Người tạo app không phải người đăng bài: thêm tài khoản của người đăng bài vào mục App roles, và người đó phải chấp nhận lời mời.
 4. Vào App settings › Basic, lấy App ID và App Secret, dán vào trang cài đặt.
-5. Vào https://developers.facebook.com/tools/explorer, đăng nhập bằng tài khoản có quyền trên Page. Chọn đúng app, chọn User Token, thêm ba quyền trên, bấm Generate Access Token và chọn Page khi được hỏi.
+5. Trên trang cài đặt, bấm "Mở trang lấy token" (hoặc vào https://developers.facebook.com/tools/explorer), đăng nhập bằng tài khoản có quyền trên Page. Chọn đúng app, chọn User Token, thêm ba quyền trên, bấm Generate Access Token và chọn Page khi được hỏi.
 6. Dán token vào trang cài đặt ngay, vì token này chỉ sống một thời gian ngắn. Bấm "Lấy danh sách Page", đánh dấu các Page cần dùng, bấm "Kết nối các Page đã chọn".
 
 Công cụ đổi token ngắn hạn thành token của Page không có ngày hết hạn. Token vẫn mất hiệu lực khi đổi mật khẩu Facebook, mất quyền trên Page hoặc gỡ app; khi đó làm lại bước 5 và 6.
