@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#17624a"/>
+  <!-- Ảnh sản phẩm -->
+  <rect x="192" y="212" width="580" height="540" rx="64" fill="#fff"/>
+  <clipPath id="photo"><rect x="240" y="260" width="484" height="444" rx="28"/></clipPath>
+  <g clip-path="url(#photo)">
+    <rect x="240" y="260" width="484" height="444" fill="#d8ece3"/>
+    <circle cx="358" cy="376" r="50" fill="#f5a524"/>
+    <path d="M200 740 L410 500 L540 640 L620 556 L780 740 Z" fill="#2f8f6e"/>
+  </g>
+  <!-- Đồng hồ hẹn giờ -->
+  <circle cx="742" cy="722" r="166" fill="#17624a"/>
+  <circle cx="742" cy="722" r="134" fill="#f5a524"/>
+  <path d="M742 640 V722 L798 760" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
